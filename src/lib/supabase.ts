@@ -1,0 +1,20 @@
+import { createClient } from '@supabase/supabase-js'
+
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+
+export const supabaseConfigured = Boolean(url && anonKey)
+
+export const supabase = createClient(url ?? 'http://localhost', anonKey ?? 'missing', {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' },
+})
+
+/** Convierte un error de Supabase en un mensaje entendible en español. */
+export function errorMessage(err: unknown): string {
+  if (!err) return 'Ocurrió un error inesperado.'
+  const msg = typeof err === 'object' && err && 'message' in err ? String((err as { message: unknown }).message) : String(err)
+  if (/row-level security|permission denied|42501/i.test(msg)) return 'No tiene permiso para hacer esto.'
+  if (/Failed to fetch|NetworkError/i.test(msg)) return 'Sin conexión. Revise el internet e intentá de nuevo.'
+  if (/rate limit/i.test(msg)) return 'Demasiados intentos. Espere un minuto e intentá de nuevo.'
+  return msg
+}

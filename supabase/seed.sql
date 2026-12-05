@@ -1,0 +1,2 @@
+-- Sin datos de ejemplo a propósito: la administración agrega cuentas y pilotos desde la app.
+-- La configuración y el catálogo están en la migración 20261205000700_datos_iniciales.sql.
