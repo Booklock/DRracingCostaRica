@@ -24,7 +24,18 @@ Esta guía se hace **una sola vez**. Toma unos 30–40 minutos. Al final, tu mam
 3. Toca **Run**. Debe decir *Success. No rows returned*.
    - Si te sale un error que dice *already exists*, es que ya lo habías corrido antes. No lo repitas.
 4. Para revisar que funcionó, abre **Table Editor**. Deben aparecer las tablas `pilots`, `accounts`, `charges`, `payments`, etc.
-5. Abre **Database → Cron Jobs** (o **Integrations → Cron**). Debe aparecer la tarea `generar-mensualidades`. Si no aparece, ve a **Database → Extensions**, activa **pg_cron** y vuelve a correr solo la última sección del archivo (la que empieza con `20261205000600_cron.sql`).
+5. Revisa la tarea automática de mensualidades. Abre **Integrations → Cron** en el menú izquierdo (ya no está dentro de *Database*). Debe aparecer `generar-mensualidades`. También puedes revisarlo en el SQL Editor:
+   ```sql
+   select jobid, jobname, schedule, active from cron.job;
+   ```
+   Si no aparece, revisa que **pg_cron** esté activado en **Database → Extensions** y luego corre esto en el SQL Editor:
+   ```sql
+   select cron.schedule('generar-mensualidades', '5 12 * * *', 'select public.generate_monthly_charges()');
+   ```
+   `5 12 * * *` está en hora UTC y equivale a las 6:05 a.m. de Costa Rica, todos los días. Para ver si ya corrió:
+   ```sql
+   select status, return_message, start_time from cron.job_run_details order by start_time desc limit 5;
+   ```
 
 ### 1.3 Dar acceso a los primeros administradores
 Nadie puede entrar a la app sin invitación. Las dos primeras invitaciones se crean a mano. Después, tu mamá invita a los demás desde la app, en **Más → Usuarios y accesos**.
