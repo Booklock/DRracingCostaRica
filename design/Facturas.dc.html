@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Administradora - Facturas y cotizaciones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C1121F}a:hover{color:#8E0D17}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F2; font-family: Inter, system-ui, sans-serif; color: #141414; display: flex; flex-direction: column; overflow: hidden">
+  <div style="background: #FFFFFF; padding: 28px 20px 14px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E2E2E2">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Main.dc.html" aria-label="Volver" style="width: 44px; height: 44px; display: flex; align-items: center; color: #141414"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px">Facturas y cotizaciones</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #F0F0EE; border-radius: 12px; padding: 4px">
+      <button style="border: 0; background: transparent; border-radius: 9px; height: 38px; font: 600 14px Inter, sans-serif; color: #5C5C5C">Facturas</button>
+      <button style="border: 0; background: #FFFFFF; border-radius: 9px; height: 38px; font: 700 14px Inter, sans-serif; color: #141414; box-shadow: 0 1px 2px rgba(0,0,0,0.12)">Cotizaciones</button>
+    </div>
+  </div>
+
+  <div style="padding: 14px 20px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1">
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px">Nueva cotización</span>
+        <span style="font-size: 11px; font-weight: 700; background: #FEF3C7; color: #78350F; border-radius: 10px; padding: 4px 8px">Borrador</span>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5C5C5C">Cliente
+        <input value="[NOMBRE DEL PILOTO NUEVO]" style="height: 40px; border: 1px solid #D4D4D4; border-radius: 10px; padding: 0 10px; font: 500 14px Inter, sans-serif; color: #141414">
+      </label>
+      <div style="display: flex; flex-direction: column; font-size: 14px">
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #F0F0F0"><span>Plan Competición · mensual</span><span style="font-weight: 600">$750</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #F0F0F0"><span>Revisión de motor × 1</span><span style="font-weight: 600">$150</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #F0F0F0"><span>Mecánico personalizado × 2 días</span><span style="font-weight: 600">₡60.000</span></div>
+        <button style="border: 0; background: transparent; text-align: left; padding: 10px 0; font: 600 13px Inter, sans-serif; color: #C1121F; min-height: 44px">+ Agregar del catálogo</button>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 4px"><span style="font-weight: 600">Total aprox.</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px">$1.033</span></div>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button style="flex-grow: 1; border: 1px solid #D4D4D4; background: #FFFFFF; border-radius: 12px; height: 46px; font: 600 13px Inter, sans-serif; color: #141414">Enviar por WhatsApp</button>
+        <button style="flex-grow: 1; border: 0; background: #C1121F; border-radius: 12px; height: 46px; font: 700 13px Inter, sans-serif; color: #FFFFFF">Convertir en factura</button>
+      </div>
+    </div>
+
+    <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px">Recientes</span>
+    <div style="background: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #F0F0F0">
+        <div style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">FE-0012 · Luciana Wolf</span><span style="font-size: 12px; color: #5C5C5C">Factura electrónica · Mensualidad dic</span></div>
+        <span style="font-size: 11px; font-weight: 700; background: #DCFCE7; color: #14532D; border-radius: 10px; padding: 4px 8px">Aceptada</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px">
+        <div style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">COT-004 · Cliente externo</span><span style="font-size: 12px; color: #5C5C5C">Revisión de 2 motores · $300</span></div>
+        <span style="font-size: 11px; font-weight: 700; background: #E0E7FF; color: #1E3A8A; border-radius: 10px; padding: 4px 8px">Enviada</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

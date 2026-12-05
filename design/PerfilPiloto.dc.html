@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Administradora - Perfil del piloto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C1121F}a:hover{color:#8E0D17}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F2; font-family: Inter, system-ui, sans-serif; color: #141414; display: flex; flex-direction: column; overflow: hidden">
+  <div style="background: #141414; color: #FFFFFF; padding: 24px 20px 16px; display: flex; flex-direction: column; gap: 14px">
+    <a href="Main.dc.html" aria-label="Volver" style="width: 44px; height: 32px; display: flex; align-items: center; color: #FFFFFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="display: flex; gap: 14px; align-items: center">
+      <div style="width: 64px; height: 64px; border-radius: 32px; background: #C1121F; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px">CM</div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1">Carlos Murillo</span>
+        <span style="font-size: 13px; color: #D6D6D6">Shifter · Plan Competición · #[NÚMERO]</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="flex-grow: 1; border: 0; background: #2A2A2A; color: #FFFFFF; border-radius: 10px; height: 44px; font: 600 13px Inter, sans-serif">WhatsApp</button>
+      <button style="flex-grow: 1; border: 0; background: #2A2A2A; color: #FFFFFF; border-radius: 10px; height: 44px; font: 600 13px Inter, sans-serif">Estado de cuenta</button>
+    </div>
+  </div>
+  <div style="display: flex; background: #FFFFFF; border-bottom: 1px solid #E2E2E2; padding: 0 12px">
+    <button style="flex-grow: 1; border: 0; border-bottom: 3px solid #C1121F; background: transparent; height: 46px; font: 700 13px Inter, sans-serif; color: #141414">Resumen</button>
+    <button style="flex-grow: 1; border: 0; border-bottom: 3px solid transparent; background: transparent; height: 46px; font: 500 13px Inter, sans-serif; color: #5C5C5C">Pagos</button>
+    <button style="flex-grow: 1; border: 0; border-bottom: 3px solid transparent; background: transparent; height: 46px; font: 500 13px Inter, sans-serif; color: #5C5C5C">Kart</button>
+    <button style="flex-grow: 1; border: 0; border-bottom: 3px solid transparent; background: transparent; height: 46px; font: 500 13px Inter, sans-serif; color: #5C5C5C">Telemetría</button>
+  </div>
+
+  <div style="padding: 14px 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5C5C5C">Saldo al día</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; color: #166534">$0</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 12px; color: #5C5C5C">Próximo cobro</span><span style="font-weight: 600; font-size: 14px">$750 · 5 ene</span></div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px">Kart y motor</span>
+      <div style="display: flex; justify-content: space-between"><span style="color: #5C5C5C">Chasis</span><span style="font-weight: 600">DR M92 EVO</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #5C5C5C">Última revisión de motor</span><span style="font-weight: 600">[FECHA]</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #5C5C5C">Mecánico asignado</span><span style="font-weight: 600">[MECÁNICO LÍDER]</span></div>
+    </div>
+
+    <div style="background: #FFF7E6; border: 1px solid #F5D89A; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-weight: 700; font-size: 13px; color: #78350F">Oportunidad de venta</span>
+      <span style="font-size: 13px; color: #4A3410">Candidato a actualizar al DR M92 EVO2. Avisar a José.</span>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px">Últimos movimientos</span>
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Mensualidad diciembre</span><span style="font-weight: 600; color: #166534">Pagado $750</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Mecánico personalizado · 1 día</span><span style="font-weight: 600; color: #166534">Pagado ₡30.000</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Revisión de motor</span><span style="font-weight: 600; color: #166534">Pagado $150</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
