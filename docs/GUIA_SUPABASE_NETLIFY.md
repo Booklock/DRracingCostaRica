@@ -63,12 +63,27 @@ insert into public.invitations (email, full_name, role) values
 
    **Por qué importa:** cuando la app está instalada en el celular, el enlace del correo se abre en el navegador y no dentro de la app. Con el código de 6 dígitos se entra directamente desde la app instalada.
 
-### 1.5 Correo propio (necesario para invitar a otras personas)
-El servicio de correo que trae Supabase **solo envía correos a los miembros de tu equipo en Supabase**, y como máximo unos pocos por hora. Para la prueba inicial basta con agregar a tu mamá y a tu hermano como miembros: **Organization → Team → Invite**.
+### 1.5 Correo de la app
+El servicio de correo que trae Supabase **solo envía a los miembros de tu equipo en Supabase**, y como máximo unos pocos correos por hora.
 
-Para pilotos, socios y mecánicos hay que configurar un servicio de correo. **Resend** es gratis hasta 3.000 correos al mes:
-1. Crea una cuenta en <https://resend.com>. Si tienen un dominio propio, verifícalo. Si no, al principio puedes usar el dominio de prueba.
-2. En Resend crea una **API key**.
+**Para empezar (no hay que configurar nada más):** agrega a tu mamá y a tu hermano como miembros en **Organization → Team → Invite**, con el rol **Read-only**. Cada uno acepta la invitación que le llega por correo. Como cada persona entra una sola vez por celular, este límite no molesta.
+
+**Más adelante**, para dar acceso a socios, mecánicos o responsables de pilotos, hay que usar otro servicio de correo. Hay dos opciones, y cualquiera se configura solo en Supabase, sin tocar la app:
+
+**Opción A · Gmail del equipo (gratis, sin dominio propio)**
+1. Crea un Gmail solo para el equipo y activa la **verificación en 2 pasos**.
+2. En <https://myaccount.google.com/apppasswords> crea una **contraseña de aplicación**.
+3. En **Project Settings → Authentication → SMTP Settings** activa **Enable custom SMTP** con estos datos:
+   - **Host:** `smtp.gmail.com`
+   - **Port:** `465`
+   - **User:** el Gmail del equipo
+   - **Password:** la contraseña de aplicación
+   - **Sender email:** el mismo Gmail
+   - **Sender name:** `DR Racing Costa Rica`
+
+**Opción B · Resend con dominio propio** (requiere comprar un dominio; Resend es gratis hasta 3.000 correos al mes)
+1. Crea una cuenta en <https://resend.com> y verifica tu dominio en **Domains**. Tienes que copiar unos registros DNS donde compraste el dominio. No necesitas un buzón de correo en ese dominio.
+2. En Resend crea una **API key** con permiso **Sending access**, no *Full access*.
 3. En Supabase abre **Project Settings → Authentication → SMTP Settings** y activa **Enable custom SMTP** con estos datos:
    - **Host:** `smtp.resend.com`
    - **Port:** `465`
@@ -143,5 +158,7 @@ Cada etapa trae migraciones nuevas en `supabase/migrations/`. Para aplicarlas, p
 | "Todavía no tiene acceso" | Falta la invitación de ese correo (paso 1.3, o **Más → Usuarios** en la app). Después de crearla, cierra sesión y vuelve a entrar. |
 | No llega el correo | Revisa la carpeta de spam. Si es la primera vez, revisa el paso 1.5: el correo incluido en Supabase solo envía a miembros del equipo. |
 | "Demasiados intentos" | Espera unos minutos. Supabase limita los correos por hora. |
+| "Invalid path specified in request URL" | `VITE_SUPABASE_URL` tiene algo de más. Debe ser exactamente `https://TU-PROYECTO.supabase.co`, sin `/rest/v1` ni la dirección del panel. Corrígela y vuelve a publicar. |
+| Las llaves están en Netlify pero la página no las toma | Al crear las variables, **no** marques "Contains secret values". Después de cualquier cambio de variables, publica de nuevo con **Deploys → Trigger deploy**. |
 | La página dice "Falta configurar Supabase" | Faltan las variables de entorno en Netlify (paso 2.2). Agrégalas y vuelve a publicar con **Deploys → Trigger deploy**. |
 | El enlace del correo abre la página de inicio de sesión | La dirección de la app no está en **Redirect URLs** (paso 2.4), o el enlace ya venció. Usa el código de 6 dígitos. |

@@ -1,7 +1,18 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+/** Deja solo "https://proyecto.supabase.co" aunque se haya pegado con "/rest/v1/" u otra ruta. */
+function cleanUrl(raw: string | undefined): string | undefined {
+  const v = raw?.trim()
+  if (!v) return undefined
+  try {
+    return new URL(v).origin
+  } catch {
+    return undefined
+  }
+}
+
+const url = cleanUrl(import.meta.env.VITE_SUPABASE_URL as string | undefined)
+const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim()
 
 export const supabaseConfigured = Boolean(url && anonKey)
 
