@@ -156,6 +156,7 @@ Cada etapa trae migraciones nuevas en `supabase/migrations/`. Para aplicarlas, p
 | Problema | Solución |
 |---|---|
 | "Todavía no tiene acceso" | Falta la invitación de ese correo (paso 1.3, o **Más → Usuarios** en la app). Después de crearla, cierra sesión y vuelve a entrar. |
+| "Todavía no tiene acceso" y el usuario se creó en **Authentication → Users** antes de correr `instalar.sql` | En el SQL Editor corre: `insert into public.profiles (id, email) select id, email from auth.users on conflict (id) do nothing; select public.apply_invitations(id) from public.profiles;` y revisa con `select email, role from public.profiles;` |
 | No llega el correo | Revisa la carpeta de spam. Si es la primera vez, revisa el paso 1.5: el correo incluido en Supabase solo envía a miembros del equipo. |
 | "Demasiados intentos" | Espera unos minutos. Supabase limita los correos por hora. |
 | "Invalid path specified in request URL" | `VITE_SUPABASE_URL` tiene algo de más. Debe ser exactamente `https://TU-PROYECTO.supabase.co`, sin `/rest/v1` ni la dirección del panel. Corrígela y vuelve a publicar. |
